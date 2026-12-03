@@ -213,12 +213,12 @@ public:
         TDLinkedListNode<T>* m_ptr = nullptr;
     };
 
-    public: Iterator begin()
+    public: Iterator begin() const
     {
         return Iterator(head->GetNextElement());
     }
 
-    public: Iterator end()
+    public: Iterator end() const
     {
         return Iterator(tail);
     }

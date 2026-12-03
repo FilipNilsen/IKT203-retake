@@ -46,7 +46,7 @@ static bool EdgeReadCallback(const int aIndex, const int aTotalCount, const std:
 }
 
 void Dijkstra(std::string start="Seoul Hub") {
-	auto pq = new TMinHeap<TNode*>;
+	auto min_heap = new TMinHeap<TNode*>;
 	TNode* node = nodes->Search(start);
 	node->UpdateShortestPath(0);
 	TNode* neighbour= nullptr;
@@ -59,10 +59,10 @@ void Dijkstra(std::string start="Seoul Hub") {
 			std::cout << "Has neighbour " << *neighbour << "\n";
 			
 			if (!neighbour->visited) {
-				pq->Insert(neighbour);
+				min_heap->Insert(neighbour);
 			}
 		}
-		neighbour = pq->Get();
+		neighbour = min_heap->Get();
 		if (neighbour == nullptr) { 
 			std::cout << "\nSummary:\n";
 			if (nodes != nullptr) {

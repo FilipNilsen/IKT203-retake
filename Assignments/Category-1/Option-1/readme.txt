@@ -34,7 +34,8 @@ show
 (n -- ) add
      Adds a line before line n (0 is the first line).
      If n=-1 the line is added at the end.
-     For simplicity you get a prompt after the command runs to write the new line.
+     For simplicity you get a prompt after the command runs to 
+     write the new line.
      (No text is taken from the stack.)
 (n -- ) remove
      Remove line n from the document.
@@ -44,10 +45,22 @@ show
      Puts the length of the document on the stack.
 ( s e -- ) lines
      Print lines s thru e-1.
+( n c -- ) mkprocedure
+     Create a procedure that runs the commands in the string n 
+     that can be called using the comand name c.
+( n -- n n ) duplicate
+( a b -- b+a ) +
+( a b -- b-a ) -
+( a b -- b*a ) *
+( a b -- b/a ) /
+( a b -- b mod a) mod
+
 These commands are interpreted with a string search tree.
-Each node has an array with one index for each printable ASCII char.
+Each node has an array with one index for each printable ASCII 
+char.
 Said tree will try to autocomplete words in asciibetical order:
-`sh` will resolve to `show`, and `re` to `redo` NOT `remove` (but `rem`=`remove`).
+`sh` will resolve to `show`, and `re` to `redo` NOT `remove` 
+(but `rem`=`remove`).
 
 Examples:
 ------------
@@ -69,3 +82,9 @@ Load and show a file. As of writing this is equivalent to:
 Hello
 ------
 Add a new line to the document.
+
+-----------------------------
+"append" "-1 add" mkprocedure
+appen
+-----------------------------
+Create an append command and run it.

@@ -94,4 +94,35 @@ public:
             }
         }
     }
+
+struct Iterator {
+public:
+    using iterator_category = std::forward_iterator_tag;
+    using difference_type   = std::ptrdiff_t;
+    using value_type        = T;
+    using pointer           = T*;
+    using reference         = T&;
+
+    T& operator*() const { return *m_ptr; }
+    Iterator& operator++() { ++m_ptr; return *this; }
+    Iterator operator++(int) { Iterator temp = *this; ++(*this); return temp; }
+    bool operator==(const Iterator& other) const { return m_ptr == other.m_ptr; }
+    bool operator!=(const Iterator& other) const { return m_ptr != other.m_ptr; }
+
+    Iterator(T* ptr) : m_ptr(ptr) {}
+    Iterator() = default;
+
+private:
+    T* m_ptr = nullptr;
+};
+
+public: Iterator begin()
+{
+    return Iterator(storedData);
+}
+
+public: Iterator end()
+{
+    return Iterator(top); // Use (top + 1) if 'top' points AT the last valid element
+}
 };
