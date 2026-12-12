@@ -11,9 +11,9 @@ Option/1 from Memory Space --- Simple text editor by Filip
 
 This uses command line input.
 The command line can store values in a stack.
-1 -5 "hello"
+1 -5 <hello>
 Will put the following on the stack:
-     (1 -5 "hello")
+     (1 -5 <hello>)
 The stack is typed (signed int/string).
 
 In forth tradition the stack is represented inside ().
@@ -54,6 +54,7 @@ show
 ( a b -- b*a ) *
 ( a b -- b/a ) /
 ( a b -- b mod a) mod
+showstack
 
 These commands are interpreted with a string search tree.
 Each node has an array with one index for each printable ASCII 
@@ -70,11 +71,11 @@ Hello world!
 Adds 'Hello world!' before line 6 and displays the document.
 
 -----------------------------------
-"/home/filip/.ssh/config" load show
+</home/filip/.ssh/config> load show
 -----------------------------------
 Load and show a file. As of writing this is equivalent to:
 -----------------------------
-"/home/filip/.ssh/config" l s
+</home/filip/.ssh/config> l s
 -----------------------------
 
 ------
@@ -84,7 +85,7 @@ Hello
 Add a new line to the document.
 
 -----------------------------
-"append" "-1 add" mkprocedure
+<append> <-1 add> mkprocedure
 appen
 -----------------------------
 Create an append command and run it.
