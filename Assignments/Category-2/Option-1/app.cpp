@@ -16,11 +16,16 @@ using std::cout;
 using std::endl;
 using std::cin;
 
+/// @brief Last year we thought that we could use std::vector. So to fix this this year I made a 
+/// reimplementation, to replace the std one.
+/// @tparam T 
 template <typename T>
 class vector {
 	private: T* data = nullptr;
 	private: size_t _size = 0;
 	private: size_t max_size = 0;
+        private: bool ownsData = true;
+        public: void OwnsData(bool flag) { ownsData = flag; }
 	public: const size_t size() const {return _size;}
 	public: T& operator[](int i) {
 		if (i >= size()) {
@@ -56,6 +61,14 @@ class vector {
 		}
 		data[_size++] = new_item;
 	}
+        public: ~vector() {
+                if (ownsData) {
+                        _size = 0;
+                        max_size = 0;
+                        free(data);
+                        data = nullptr;
+                }
+        }
 };
 
 void swap(void* a, void* b) {
