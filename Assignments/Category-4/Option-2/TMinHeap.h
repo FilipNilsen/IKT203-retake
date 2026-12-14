@@ -5,12 +5,29 @@
 
 /// @brief An array based min-heap.
 /// @pre T is a pointer type.
-/// @note There is no destructor because current estimated lifetime == application lifetime.
 template <typename T>
 class TMinHeap {
     private: T* heap = nullptr;
     private: size_t heap_size = 0;
     private: size_t heap_elements = 0;
+
+    /// @brief The destructor deletes the data that the pointers in TMinHeap point to if this is ownsData is true.
+    public: bool ownsData = true;
+
+    public: ~TMinHeap()
+    {
+        if (heap != nullptr)
+        {
+            if (ownsData)
+            {
+                for (size_t i = 0; i < heap_elements; ++i)
+                {
+                    delete heap[i];
+                }
+            }
+        delete[] heap;
+        }
+    }
     
     public: TMinHeap()
     {
