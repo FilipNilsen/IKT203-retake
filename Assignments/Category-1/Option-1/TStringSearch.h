@@ -1,11 +1,19 @@
 #pragma once
 #include <stdexcept>
 
+#define STRING_SEARCH_SIZE ('~'-' ' + 1)
+
+template <typename T>
+class TStringSearch;
+
 template <typename T>
 class TStringSearchNode {
-    private: TStringSearchNode* data['~'-' ' + 1] = {0}; //!< ASCII printable range long array of T.
+    friend TStringSearch<T>;
+    private: TStringSearchNode* data[STRING_SEARCH_SIZE] = {0}; //!< ASCII printable range long array of T.
     private: T end = nullptr;
     public: T fallback = nullptr;
+
+    private: TStringSearchNode() {}
 
     private: bool InRange(char c) {
         if (c == 0) {
@@ -59,6 +67,14 @@ class TStringSearchNode {
             data[c]->Insert(end, p_c);
         }
     }
+
+    public: ~TStringSearchNode() {
+        for (size_t i = 0; i < STRING_SEARCH_SIZE; ++i) {
+            if (data[i] != nullptr) {
+                delete data[i];
+            }
+        }
+    }
 };
 
 template <typename T>
@@ -72,5 +88,8 @@ class TStringSearch {
     }
     public: void Insert(T end, const char* p_c) {
         root->Insert(end, p_c);
+    }
+    public: ~TStringSearch() {
+        delete root;
     }
 };
