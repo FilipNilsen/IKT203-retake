@@ -13,8 +13,9 @@
 #define INRANGE(element,start,end) element >= start && element <= end
 
 class TextEditor {
+	// It is not possible to encapsulate anything because we use external function.
+	// YES, we could use friend functions, but that adds so much boilerplate!
 	public:
-	friend class TextEditorCmd;
 	TDLinkedList<std::string*>* document = new TDLinkedList<std::string*>(true);
 	TStack<TAction*>* undoStack = new TStack<TAction*>();
 	TStack<TAction*>* redoStack = new TStack<TAction*>();
@@ -22,7 +23,7 @@ class TextEditor {
 	TStack<cmd_stack_t*>* cmdStack = new TStack<cmd_stack_t*>();
 	TStringSearch<TextEditorCmd*>* cmdParser = new TStringSearch<TextEditorCmd*>();
 
-	public: TextEditor() {
+	TextEditor() {
 		cmdParser->Insert(new TextEditorCmd(Undo,				nullptr, this), "undo");
 		cmdParser->Insert(new TextEditorCmd(PrintPrint,			nullptr, this), "print");
 		cmdParser->Insert(new TextEditorCmd(SpoolPrint,			nullptr, this), "spool");
@@ -152,10 +153,9 @@ class TextEditor {
 		stringstream ss_userInput(userInput);
 		const char* p_i = userInput.c_str();
 		return RunCmdLine(p_i);
-	};
+	}
 
-public:
-	auto main() {
+	void main() {
 		//LoadTextFile("C:/Users/Filip/Code/IKT203-portfolio/Assignment-01/readme.txt");
 		std::cout<<CMAKE_CURRENT_SOURCE_DIR<<std::endl;
 		LoadTextFile(std::string(CMAKE_CURRENT_SOURCE_DIR).append("/Option-1/readme.txt"));

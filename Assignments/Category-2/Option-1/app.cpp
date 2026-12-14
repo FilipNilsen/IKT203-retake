@@ -331,12 +331,9 @@ int RunApp(int argc, char* argv[]) {
         srand(time(nullptr));
 
         cout <<"Loading personel data..." << endl;
-        // Path to the names data file
-        //string filename = "F:\\IKT203\\VisualStudio\\DATA\\random_names.txt";
-        // string filename = string(CMAKE_CURRENT_SOURCE_DIR).append("/Assignment-02/random_names.txt");
         ReadNamesFromFile(NameReadCallback);
 
-        cout << "Reading first 10 names from file: " <<  "\n\n";
+        cout << "Reading first 10 names from file.\n";
 
         cout <<"Merge sorting lists alphabetically..."<<endl;
         MergeSort<TPerson*>::sort(&employeeList, compareName);
