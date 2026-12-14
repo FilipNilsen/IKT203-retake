@@ -156,10 +156,8 @@ class TextEditor {
 	}
 
 	void main() {
-		//LoadTextFile("C:/Users/Filip/Code/IKT203-portfolio/Assignment-01/readme.txt");
 		std::cout<<CMAKE_CURRENT_SOURCE_DIR<<std::endl;
 		LoadTextFile(std::string(CMAKE_CURRENT_SOURCE_DIR).append("/Option-1/readme.txt"));
-		//LoadTextFile("/home/filip/Development/C/IKT203-portfolio/Assignment-01/readme.txt");
 		RunCmdLine("show");
 		while (GetUserInput());
 	}

@@ -8,7 +8,6 @@
 
 /**
 @brief Double linked list
-@author Filip
 */
 template <typename T>
 class TDLinkedList {

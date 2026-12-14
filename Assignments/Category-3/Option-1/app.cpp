@@ -68,10 +68,6 @@ bool NameRead(
 int RunApp(int argc, char* argv[]) {
 	// Get a different random number each time the program runs
 	srand(time(0));
-
-	//readNamesFromFile("C:/Users/Filip/Code/IKT203-portfolio/Assignment-03/random_names.txt", &NameRead);
-	// std::string filename(CMAKE_CURRENT_SOURCE_DIR);
-	// filename.append("/Assignment-03/random_names.txt");
 	ReadNamesFromFile(&NameRead);
 	
 	Dump::Dump<>(list);

@@ -7,7 +7,7 @@ Make sure that your terminal supports VT100 ansi codes!.
   \____/| .__/ \__|_|\___/|_| |_/_/    |_|
         | |                               
         |_|                               
-Option/1 from Memory Space --- Simple text editor by Filip
+Option/1 from Memory Space --- Simple text editor
 
 This uses command line input.
 The command line can store values in a stack.

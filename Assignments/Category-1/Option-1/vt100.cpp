@@ -1,6 +1,3 @@
-//
-// Created by filip on 07.07.25.
-//
 #include <iostream>
 #include <string>
 #include "VT100.h"
