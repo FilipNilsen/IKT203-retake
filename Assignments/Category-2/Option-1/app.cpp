@@ -388,7 +388,7 @@ int RunApp(int argc, char* argv[]) {
         string searchLast;
         getline(cin, searchLast);
 
-        int index = BinarySearch::search(searchArray, searchFirst, searchLast);
+        int index = BinarySearch::search(searchArray, searchLast, searchFirst);
 
         if (index != -1) {
                 TPerson* found = searchArray[index];
