@@ -137,8 +137,15 @@ class TextEditor {
 				}
 				string token = string(p_i, p_end - p_i);
 				// Got AI to fix this because it's a complicated one.
-				TextEditorCmd* cmd = this->cmdParser->Get(token.c_str());
-				cmd->fun(*cmd);
+				try
+				{
+					TextEditorCmd* cmd = this->cmdParser->Get(token.c_str());
+					cmd->fun(*cmd);
+				}
+				catch(std::out_of_range) 
+				{
+					std::cerr<<"Command not found.\n";
+				}
 				p_i = p_end;
 			}
 		}
